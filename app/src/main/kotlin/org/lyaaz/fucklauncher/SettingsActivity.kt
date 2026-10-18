@@ -5,14 +5,15 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.content.edit
 import org.lyaaz.ui.SwitchPreferenceItem
+import org.lyaaz.ui.SettingsScaffold
+import org.lyaaz.ui.SettingsList
+import org.lyaaz.ui.PreferenceGroup
 import org.lyaaz.ui.theme.AppTheme as Theme
 
 
@@ -25,7 +26,9 @@ class SettingsActivity : ComponentActivity() {
         currentUiMode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         setContent {
             Theme {
-                SettingsScreen()
+                SettingsScaffold(stringResource(R.string.app_name)) {
+                    SettingsScreen()
+                }
             }
         }
     }
@@ -43,7 +46,9 @@ class SettingsActivity : ComponentActivity() {
 @Composable
 fun SettingsScreenPreview() {
     Theme {
-        SettingsScreen()
+        SettingsScaffold(stringResource(R.string.app_name)) {
+            SettingsScreen()
+        }
     }
 }
 
@@ -63,48 +68,42 @@ fun SettingsScreen() {
         mutableStateOf(settings.enableAutoHide())
     }
 
-    LazyColumn(
-        modifier = Modifier
-            .fillMaxWidth()
-            .systemBarsPadding()
-    ) {
+    SettingsList {
         item {
-            SwitchPreferenceItem(
-                title = R.string.title_enable_double_tap_to_sleep,
-                checked = enableDoubleTab2Sleep,
-                onCheckedChange = {
-                    enableDoubleTab2Sleep = it
-                    prefs.edit {
-                        putBoolean(Settings.PREF_ENABLE_DOUBLE_TAP_TO_SLEEP, it)
+            PreferenceGroup {
+                SwitchPreferenceItem(
+                    title = stringResource(R.string.title_enable_double_tap_to_sleep),
+                    checked = enableDoubleTab2Sleep,
+                    onCheckedChange = {
+                        enableDoubleTab2Sleep = it
+                        prefs.edit {
+                            putBoolean(Settings.PREF_ENABLE_DOUBLE_TAP_TO_SLEEP, it)
+                        }
                     }
-                }
-            )
-        }
-        item {
-            SwitchPreferenceItem(
-                title = R.string.title_enable_forced_mono_icon,
-                summary = R.string.summary_enable_forced_mono_icon,
-                checked = enableForceMonoIcon,
-                onCheckedChange = {
-                    enableForceMonoIcon = it
-                    prefs.edit {
-                        putBoolean(Settings.PREF_ENABLE_FORCED_MONO_ICON, it)
+                )
+                SwitchPreferenceItem(
+                    title = stringResource(R.string.title_enable_forced_mono_icon),
+                    summary = stringResource(R.string.summary_enable_forced_mono_icon),
+                    checked = enableForceMonoIcon,
+                    onCheckedChange = {
+                        enableForceMonoIcon = it
+                        prefs.edit {
+                            putBoolean(Settings.PREF_ENABLE_FORCED_MONO_ICON, it)
+                        }
                     }
-                }
-            )
-        }
-        item {
-            SwitchPreferenceItem(
-                title = R.string.title_enable_auto_hide,
-                summary = R.string.summary_enable_auto_hide,
-                checked = enableAutoHide,
-                onCheckedChange = {
-                    enableAutoHide = it
-                    prefs.edit {
-                        putBoolean(Settings.PREF_ENABLE_AUTO_HIDE, it)
+                )
+                SwitchPreferenceItem(
+                    title = stringResource(R.string.title_enable_auto_hide),
+                    summary = stringResource(R.string.summary_enable_auto_hide),
+                    checked = enableAutoHide,
+                    onCheckedChange = {
+                        enableAutoHide = it
+                        prefs.edit {
+                            putBoolean(Settings.PREF_ENABLE_AUTO_HIDE, it)
+                        }
                     }
-                }
-            )
+                )
+            }
         }
     }
 }
